@@ -30,3 +30,15 @@ week3/lecture4/task2
 # OS / Editor temporary files
 .DS_Store
 Thumbs.db
+
+# Safety ignores for migration
+.env
+.env.*
+!.env.example
+*.env
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+node_modules/
