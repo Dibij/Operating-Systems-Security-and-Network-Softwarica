@@ -23,6 +23,23 @@ Repository for course practicals, lab reports, lectures, and systems programming
 - **Lecture 4**: Process Address Space & Memory Segments practicals.
   - Code & Theory: [`week3/lecture4/`](./week3/lecture4/)
 
-### 📁 [Assignments](./assignments/)
+### 📁 [Week 4](./week4/)
+- **Assignment**: [`week4/Assignment.c`](./week4/Assignment.c), [`week4/Assignment.docx`](./week4/Assignment.docx)
+- **Lab 2.1**: Process Information, C Headers/Libraries, Static & Dynamic Linking, and ELF Inspection (`readelf`, `ldd`).
+  - Document: [`week4/lab2.1/lab_2.1.docx`](./week4/lab2.1/lab_2.1.docx)
+  - Code: [`week4/lab2.1/task1/procinfo.c`](./week4/lab2.1/task1/procinfo.c)
+
+### 📁 [Week 7](./week7/)
 - **CPU Scheduling**: Individual assignment on non-preemptive and preemptive CPU scheduling algorithms.
-  - Document: [`assignments/cpu-scheduling/CPU Scheduling - Kshitish Pandit.pdf`](./assignments/cpu-scheduling/CPU%20Scheduling%20-%20Kshitish%20Pandit.pdf)
+  - Document: [`week7/cpu-scheduling/CPU Scheduling - Kshitish Pandit.pdf`](./week7/cpu-scheduling/CPU%20Scheduling%20-%20Kshitish%20Pandit.pdf)
+
+### 📁 [Week 9](./week9/)
+- **Process Creation (`fork`, `exec`) & Functions**:
+  - Document: [`week9/Functions_fork_exc_Dibij.pdf`](./week9/Functions_fork_exc_Dibij.pdf)
+  - Code: [`week9/task1/`](./week9/task1/), [`week9/task2/`](./week9/task2/), [`week9/task3/`](./week9/task3/), [`week9/task4/`](./week9/task4/)
+- **Lab 5 & Lab 6**: Classification of C Functions and Process-Based Approaches.
+  - Document: [`week9/OS_5_6_Lab_Answers.pdf`](./week9/OS_5_6_Lab_Answers.pdf)
+  - Code: [`week9/lab5/`](./week9/lab5/), [`week9/lab6/`](./week9/lab6/)
+
+### 📁 [Week 10](./week%2010/)
+- **Lecture 10**: Arrays and Pointers in C (`onedarray.c`, `2darray.c`, `pointerarray.c`, `Lecture10.txt`).

@@ -1,0 +1,8 @@
+1. Where is an array saved?
+   An array is stored in RAM, typically in the stack, heap, or data segment depending on how it is declared.
+2. How does the computer know how many bytes to skip?
+   It knows the size of each element from its data type (e.g., an integer typically occupies 4 bytes).
+3. What equation calculates the exact address?  
+   
+   Address = BaseAddress + (Index * ElementSize)
+   
