@@ -1,8 +1,103 @@
-1. Where is an array saved?
-   An array is stored in RAM, typically in the stack, heap, or data segment depending on how it is declared.
-2. How does the computer know how many bytes to skip?
-   It knows the size of each element from its data type (e.g., an integer typically occupies 4 bytes).
-3. What equation calculates the exact address?  
-   
-   Address = BaseAddress + (Index * ElementSize)
-   
+Lecture 10: Arrays, Strings and Structures in C
+
+  1. Arrays
+
+ Q1. Where is an array saved while the program is running? 
+
+An array is stored in RAM. Depending on how it is declared, it can be stored in the stack, heap or data segment.
+
+ Q2. How does the computer know how many bytes to skip? 
+
+The computer uses the size of the array's data type. For example, if an integer occupies 4 bytes, it skips 4 bytes to reach the next element.
+
+ Q3. What mathematical equation calculates the exact address of an array slot? 
+
+Address = Base Address + (Index × Element Size).  
+This formula calculates the memory address of any array element directly.
+
+  2. Array Pointers (Page 4)
+
+ Q4. What is the technical name of the concept where an array acts like a memory pointer? 
+
+It is called  Array-to-Pointer Decay . An array name is converted into a pointer to its first element in most expressions.
+
+ Q5. How many steps forward does the computer take in memory when you write `arr + 1`? 
+
+It moves forward by one element size, not one byte. For an integer array with 4-byte integers, it moves 4 bytes.
+
+ Q6. Where does the bare array name `arr` point when used without brackets? 
+
+It points to the memory address of the first element, `arr[0]`, in most expressions.
+
+ Q7. Which operation happens when the compiler turns `arr[0]` into `*arr`? 
+
+It performs  pointer dereferencing . The `*` operator accesses the value stored at the memory address pointed to by the array's first-element pointer.
+
+  3. Strings (Page 7)
+
+ Q8. What character automatically fills the leftover fifth byte (index 4) when declaring `char name[5] = {'C', 'a', 't', '\0'};`? 
+
+The null character `'\0'` fills the remaining space. In C, unspecified elements in an initialized array are automatically initialized to zero.
+
+ Q9. How does the compiler determine the exact array size when brackets are empty, as in `char name[] = "Cat";`? 
+
+The compiler counts the characters and includes one extra byte for the null terminator. Therefore, the array size is 4 bytes.
+
+ Q10. Where does the compiler store the pre-made, read-only block `"Cat\0"` before copying it onto the function's stack memory? 
+
+The string literal is typically stored in a read-only section of the program's memory. The local character array receives its own copy of the characters.
+
+ Q11. Why does the compiler handle character placement step-by-step when initializing `char name[5] = {'C', 'a', 't', '\0'};` instead of loading a single ready-made block? 
+
+Because the initializer is written as individual character values rather than a string literal. The compiler initializes the array elements individually, while the remaining element is zero-initialized.
+
+  4. String Arrays (Page 8)
+
+ Q12. What single index do you pass to `printf("%s")` to output the complete string `"Dog"`? 
+
+Pass `list[2]` to `printf("%s")`. Since array indexing starts at zero, `"Dog"` is stored in row index 2.
+
+ Q13. How many total bytes does `char list[3][10]` reserve on the function's stack? 
+
+It reserves 30 bytes. There are 3 rows, and each row contains 10 characters (3 × 10 = 30).
+
+ Q14. Where do the extra hidden `'\0'` characters come from inside row index 0 after the letters 'C', 'a', 't'? 
+
+The string literal `"Cat"` automatically includes a null terminator. The remaining elements of the 10-character row are also zero-initialized.
+
+ Q15. Why will storing `"Supercomputer"` (13 letters) into `list[2]` cause a dangerous memory bug or crash? 
+
+Each row has space for only 10 characters, including the null terminator. The 14 required bytes would exceed the allocated space and overwrite adjacent memory.
+
+  5. Structures (Page 10)
+
+ Q16. What operator is used to access a single item inside a struct variable? 
+
+The dot (`.`) operator is used to access structure members. For example, `s1.id` accesses the `id` member of structure variable `s1`.
+
+ Q17. How does the computer arrange the variables of a struct inside RAM? 
+
+Structure members are stored in a continuous block of memory. The compiler may insert padding bytes between members to satisfy memory alignment requirements.
+
+ Q18. Where does the extra space come from when a struct is 8 bytes even though its variables add up to 5 bytes? 
+
+The extra 3 bytes come from  structure padding . The compiler inserts unused bytes to align the structure members according to hardware requirements.
+
+ Q19. Which keyword is used at the beginning when creating a custom compound data type in C? 
+
+The keyword is `struct`. It allows us to group variables of different data types under one name.
+
+ Q20. Define a `name` member inside Student and create and initialize two more instances with new data. 
+
+Add a character array named `name` to the structure and initialize two additional variables:
+
+```c
+struct Student {
+    int id;
+    char grade;
+    char name[50];
+};
+
+struct Student s2 = {102, 'B', "Ram"};
+struct Student s3 = {103, 'A', "Hari"};
+```
